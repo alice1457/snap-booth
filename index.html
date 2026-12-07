@@ -227,6 +227,9 @@ main#inside #fin{margin:0;padding:15px;font-size:17px;border-radius:16px}
 @media(max-width:820px){.finbar{position:static;padding-top:6px}}
 @media(pointer:coarse){button,select{min-height:42px}.skins button,.stk button{min-height:0}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:820px){.cols{display:flex;flex-direction:column;gap:0}.cols>div{display:contents}
+.b-cam{order:1}.b-frame{order:2}.b-theme{order:3}.b-cv{order:4}.b-stk{order:5}.b-txt{order:6}.b-bg{order:7}.b-date{order:8}.finbar{order:9}.b-hist{order:10}
+.layouts{max-height:none;overflow:visible}.box{padding:14px;border-radius:18px}}
 </style>
 </head>
 <body>
@@ -242,7 +245,7 @@ main#inside #fin{margin:0;padding:15px;font-size:17px;border-radius:16px}
   <header><h1>Snap Booth</h1><span id="status"></span></header>
   <div class="cols">
     <div>
-      <div class="box">
+      <div class="box b-cam">
         <div class="camera" id="camera">
           <div class="screen"><video id="vid" autoplay playsinline muted></video><div id="count"></div><div id="flash"></div></div>
           <div class="ctl"><div class="lens"></div><div class="dial"></div><button class="shutter" id="shoot" aria-label="ถ่ายรูป"></button></div>
@@ -262,11 +265,11 @@ main#inside #fin{margin:0;padding:15px;font-size:17px;border-radius:16px}
         </div>
         <div class="row" id="slots" hidden></div>
       </div>
-      <div class="box">
+      <div class="box b-theme">
         <h2>ธีมสำเร็จรูป</h2>
         <div class="row" id="themes" style="margin-top:0"></div>
       </div>
-      <div class="box">
+      <div class="box b-frame">
         <h2>เลือกเฟรม</h2>
         <div class="layouts" id="layouts"></div>
         <details class="sub"><summary>สร้างหรืออัปโหลดเฟรมเอง</summary>
@@ -278,11 +281,11 @@ main#inside #fin{margin:0;padding:15px;font-size:17px;border-radius:16px}
           <button id="ufrm">อัปโหลดเฟรม</button><input type="file" id="ffrm" accept="image/*" hidden>
         </div></details>
       </div>
-      <div class="box"><div class="boxhead"><h2>ประวัติการถ่าย</h2><button id="hclr" class="danger sm">ล้างประวัติ</button></div><div id="hist" class="hist"></div></div>
+      <div class="box b-hist"><div class="boxhead"><h2>ประวัติการถ่าย</h2><button id="hclr" class="danger sm">ล้างประวัติ</button></div><div id="hist" class="hist"></div></div>
     </div>
 
     <div>
-      <div class="box">
+      <div class="box b-cv">
         <canvas id="cv" aria-label="ตัวอย่างแถบรูป"></canvas>
         <div class="tools">
           <div class="tg"><div class="seg" role="group" aria-label="เครื่องมือ"><button id="tMove" class="on">ย้าย</button><button id="tPen">วาด</button><button id="tErase">ยางลบ</button></div>
@@ -296,14 +299,14 @@ main#inside #fin{margin:0;padding:15px;font-size:17px;border-radius:16px}
         </div>
         <p class="tip">แตะสติกเกอร์ แล้วลากจุดส้มมุมขวาล่างเพื่อย่อ/ขยาย ลากจุดด้านบนเพื่อหมุน (มือถือใช้สองนิ้ว เมาส์ใช้ล้อเลื่อน) แตะช่องรูปสองครั้งเพื่อถ่ายซ้ำ ส่วนกรอบให้จับที่ขอบ</p>
       </div>
-      <div class="box">
+      <div class="box b-stk">
         <h2>สติกเกอร์</h2>
         <div class="tabs" id="stabs"></div>
         <div class="row" style="margin:0 0 8px"><label class="f" id="skcw">สีเส้น/กรอบ<input type="color" id="skcol" value="#ffffff"></label></div>
         <div class="stk" id="stk"></div>
         <div class="row"><button id="ustk">อัปโหลดสติกเกอร์เอง</button><input type="file" id="fstk" accept="image/*" hidden></div>
       </div>
-      <div class="box">
+      <div class="box b-txt">
         <h2>ข้อความ</h2>
         <div class="row" style="margin-top:0">
           <input type="text" id="txt" placeholder="พิมพ์ข้อความ เช่น วันนี้กับเธอ">
@@ -312,7 +315,7 @@ main#inside #fin{margin:0;padding:15px;font-size:17px;border-radius:16px}
           <button id="tadd">เพิ่ม</button>
         </div>
       </div>
-      <div class="box">
+      <div class="box b-bg">
         <h2>พื้นหลังเฟรม</h2>
         <div class="row" style="margin-top:0">
           <label class="f">สี<input type="color" id="bgc" value="#111111"></label>
@@ -321,7 +324,7 @@ main#inside #fin{margin:0;padding:15px;font-size:17px;border-radius:16px}
           <input type="file" id="fbg" accept="image/*" hidden>
         </div>
       </div>
-      <div class="box">
+      <div class="box b-date">
         <h2>วันที่/เวลาบนแถบ</h2>
         <div class="row" style="margin-top:0"><label class="f"><input type="checkbox" id="stp" checked><b style="color:var(--paper)">แสดงวันที่/เวลา</b></label>
           <select id="stf" aria-label="ฟอนต์วันที่"><option value="Special Elite">Typewriter</option><option value="VT323">LCD พิกเซล</option><option value="Orbitron">ดิจิทัล</option><option value="Press Start 2P">เกม 8-bit</option><option value="Mali">Mali</option><option value="Pacifico">Pacifico ลายมือ</option><option value="Alfa Slab One">Slab หนา</option></select>
